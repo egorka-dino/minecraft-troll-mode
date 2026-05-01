@@ -1,0 +1,59 @@
+mobs:
+  CREEPER:
+    enabled: true
+    default:
+      weight: 15
+    variants:
+      invisible:
+        weight: 85
+        effects:
+          invisibility:
+            type: INVISIBILITY
+            duration-ticks: infinite
+            amplifier: 0
+            ambient: true
+            particles: false
+            icon: false
+
+  ZOMBIE:
+    enabled: true
+    default:
+      weight: 70
+    variants:
+      tank:
+        weight: 20
+        equipment:
+          helmet:
+            material: IRON_HELMET
+            drop-chance: 0.03
+            enchantments:
+              protection: 2
+              unbreaking: 1
+          chestplate:
+            material: IRON_CHESTPLATE
+            drop-chance: 0.03
+            enchantments:
+              protection: 2
+          main-hand:
+            material: IRON_AXE
+            drop-chance: 0.02
+            enchantments:
+              sharpness: 2
+      knight:
+        weight: 10
+        equipment:
+          helmet:
+            material: CHAINMAIL_HELMET
+            drop-chance: 0.02
+          main-hand:
+            material: DIAMOND_SWORD
+            drop-chance: 0.01
+            enchantments:
+              sharpness: 3
+              fire_aspect: 1
+        effects:
+          speed:
+            type: SPEED
+            duration-ticks: infinite
+            amplifier: 0
+            particles: false

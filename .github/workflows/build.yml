@@ -1,0 +1,66 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build plugin jar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Upload CI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: troll-mode-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish release jar
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'release'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download plugin jar
+        uses: actions/download-artifact@v4
+        with:
+          name: troll-mode-jar
+          path: release-assets
+
+      - name: Publish jar to GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: release-assets/*.jar
